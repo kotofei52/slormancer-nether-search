@@ -1,0 +1,6 @@
+NetherSearch.dll
+*.obj
+*.o
+*.pdb
+.dist/
+
