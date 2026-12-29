@@ -1,6 +1,6 @@
 # Third-party code
 
-Headers kept unmodified in `include/` so the mod builds from a clean clone.
+Headers kept unmodified in `include/` so the mod compiles from a clean clone without extra downloads.
 
 | Here | Upstream | Version | License |
 |---|---|---|---|
