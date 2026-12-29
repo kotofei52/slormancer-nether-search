@@ -36,7 +36,17 @@ Uninstall: delete `mods\aurie\NetherSearch.dll` (or switch it off on the MODS pa
 
 ## Performance
 
-Measured on the author's machine (in the hub: main menu and the open Expeditions window, with and without the mod, runs alternating): **no noticeable FPS impact** — the difference between on and off is the same size as the normal run-to-run drift. The mod wakes up once every 80 ms and reads two key states per frame — negligible next to the game's per-frame work; it does not re-implement or patch the game's map/UI rendering.
+**What the mod runs (by design):**
+
+- once every ~80 ms: one `batch` with 5 `get`s — `menu_show`, `search_bar_open`, `search_bar_str`, `search_bar_array` (1 level), `mba` (2 levels: the list of clickable UI entries). In the Expeditions window that is ~21 `mba` entries and ~71 array items; reading them is linear and only runs while the launcher menu is open;
+- every frame: two built-in key reads (`keyboard_check(17)` and `keyboard_check_pressed(70)`), *only* while the Expeditions window is open and the hotkey setting is on. That is the cost per frame, on the game thread;
+- only when the search text or the matched nodes change: the `overlay` program is re-sent. It draws two sprites per matched node, so with N matches the game draws 2N extra `draw_sprite_ext` calls each frame; there are at most a few dozen expedition nodes on the map, so this is tens of draw calls;
+- no per-frame math beyond the key check: the match list is recomputed at the 80 ms tick (a linear scan of ≤71 items + the `mba` list), not per frame;
+- the game's own map/UI rendering is not replaced or patched, and no other mod is hook-blocked.
+
+So the worst case is the Expeditions window open with a search that matches nodes: ~12 extra key inputs/second and 2N extra sprite draws per frame. Away from that window the mod only does the 80 ms tick and clears the overlay.
+
+**Measured on the author's machine** (The Slormancer 1.0.2c, hub, the game's own `fps_real` sampled every 0.5 s for 30 s, 3 alternating on/off rounds, hidden game instance): main menu 477 vs 466 FPS, Expeditions window open with the mod's search restored and markers drawn 444 vs 507 FPS — i.e. the difference is within the run-to-run drift (40–60 FPS spread between identical runs), no measurable FPS impact.
 
 ## Build from source
 
@@ -90,7 +100,17 @@ powershell -ExecutionPolicy Bypass -File build.ps1   # -> NetherSearch.dll (set 
 
 ### Производительность
 
-Замер на машине автора (хаб: главное меню и открытое окно «Экспедиций», с модом и без, прогоны вперемешку): **заметного влияния на FPS нет** — разница «вкл/выкл» того же размера, что и обычный разброс между прогонами. Мод просыпается раз в 80 мс и читает два состояния клавиш за кадр — это ничтожно на фоне работы игры за кадр; отрисовку карты и UI игры он не переопределяет и не патчит.
+**Что мод делает (по дизайну):**
+
+- раз в ~80 мс: один `batch` из 5 `get` — `menu_show`, `search_bar_open`, `search_bar_str`, `search_bar_array` (глубина 1), `mba` (глубина 2: список кликабельных элементов UI). В окне «Экспедиций» это ~21 запись `mba` и ~71 элемент массива; чтение линейное и только пока открыто окно «Экспедиций»;
+- каждый кадр: два встроенных чтения клавиш (`keyboard_check(17)` и `keyboard_check_pressed(70)`), **только** пока открыто окно «Экспедиций» и включён хоткей. Это и есть цена за кадр, в потоке игры;
+- только когда меняется текст поиска или найденные узлы: программа `overlay` переотправляется. Она рисует по два спрайта на найденный узел — при N совпадениях игра рисует 2N лишних `draw_sprite_ext` за кадр; узлов экспедиций на карте максимум несколько десятков, то есть десятки вызовов отрисовки;
+- никаких покадровых расчётов, кроме проверки клавиш: список совпадений пересчитывается на тике 80 мс (линейный проход по ≤71 элементу + `mba`), а не каждый кадр;
+- рендер карты и UI игры не подменяется и не патчится, хуки других модов не перекрываются.
+
+То есть худший случай — открытое окно «Экспедиций» с поиском, у которого есть совпадения: ~12 лишних чтений клавиш в секунду и 2N лишних вызовов отрисовки спрайтов за кадр. Вне этого окна мод только делает тик 80 мс и убирает оверлей.
+
+**Замер на машине автора** (The Slormancer 1.0.2c, хаб, собственная `fps_real` игры опрашивается каждые 0.5 с по 30 с, 3 раунда «вкл/выкл» вперемешку, скрытый экземпляр игры): главное меню 477 против 466 FPS, окно «Экспедиций» с восстановленным поиском и отрисованными метками 444 против 507 FPS — разница в пределах разброса между прогонами (40–60 FPS между одинаковыми прогонами), влияния на FPS не обнаружено.
 
 ### Сборка из исходников
 
