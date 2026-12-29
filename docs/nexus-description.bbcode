@@ -1,0 +1,41 @@
+[b]Nether Search+[/b] — a small QoL mod for [b]The Slormancer[/b] that makes the Netherworld / Expeditions search bar remember what you typed, marks the matching map nodes and opens the search with [b]Ctrl + F[/b].
+
+[h2]What it does[/h2]
+[list]
+[*][b]Remembers the search.[/b] Whatever you type into the search bar of the Expeditions window is saved; the next time you open the window the search is restored (caret at the end, ready to append or backspace).
+[*][b]Marks the matches.[/b] Map nodes whose names match the search get a bright marker — the game's own teal glow plus a gold ring — so you can see on the map which expedition you are looking for.
+[*][b]Ctrl + F.[/b] In the Expeditions window it opens the search bar (with the remembered text), or, if the bar is already open, focuses it with the caret at the end.
+[/list]
+
+Everything is switched in [b]Options → Mods → Nether Search+[/b]:
+[list]
+[*][i]Remember the search text[/i] (on) — restores the search when the window is opened again
+[*][i]Bright marker on search matches[/i] (on) — glow + ring on the matching map nodes
+[*][i]Ctrl+F opens the search[/i] (on) — the hotkey in the Expeditions window
+[/list]
+The saved search lives in [code]mods\aurie\SlormAPI\data\Nether_Search_.json[/code] and survives restarts.
+
+[h2]Requirements[/h2]
+[list]
+[*][b]The Slormancer[/b] (Windows, Steam; made and tested on game version 1.0.2c)
+[*]The [b]Aurie[/b] mod loader with [b]YYToolkit 5[/b] — the [url=https://github.com/tsotsas/SlormAPI]SlormAPI[/url] installer sets both up in one go
+[*][b]SlormAPI 2.0.0 or newer[/b] — [url=https://github.com/tsotsas/SlormAPI]github.com/tsotsas/SlormAPI[/url]
+[/list]
+
+[h2]Install[/h2]
+[list=1]
+[*]Install the Aurie loader + SlormAPI with the installer from [url=https://github.com/tsotsas/SlormAPI/releases]SlormAPI Releases[/url] (or use a game that already loads Aurie mods).
+[*]Extract [code]NetherSearch-1.0.0.zip[/code] into the game folder (Steam → The Slormancer → Manage → Browse local files), so that [code]NetherSearch.dll[/code] lands in [code]mods\aurie\[/code].
+[*]Start the game. The mod shows up on the MODS page (main menu / pause menu) and has its settings in Options → Mods.
+[/list]
+
+To uninstall, delete [code]mods\aurie\NetherSearch.dll[/code] (or switch it off on the MODS page — it is renamed to [code]NetherSearch.dll.disabled[/code]). The mod never touches game files or saves.
+
+[h2]Source code[/h2]
+[url=https://github.com/kotofei52/slormancer-nether-search]github.com/kotofei52/slormancer-nether-search[/url] (AGPL-3.0)
+
+[h2]Credits[/h2]
+Runs on [url=https://github.com/AurieFramework/Aurie]Aurie[/url], [url=https://github.com/AurieFramework/YYToolkit]YYToolkit[/url] and [url=https://github.com/tsotsas/SlormAPI]SlormAPI[/url] (all AGPL-3.0).
+
+[h2]Made with AI[/h2]
+This mod (code, documentation and build tooling) was written by an AI coding agent, with a human directing the work and testing the result in the game.

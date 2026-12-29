@@ -4,6 +4,8 @@ A quality-of-life mod for **[The Slormancer](https://store.steampowered.com/app/
 
 [Русская версия ниже](#русский)
 
+![Expeditions window: search "ancient", matching map nodes marked](docs/expeditions-search.jpg)
+
 ## What it does
 
 - **Remember the search.** Whatever you type into the search bar of the Expeditions window is saved; the next time you open the window the search is restored (with the caret at the end, ready to append or backspace).
